@@ -47,3 +47,26 @@ def theta(S,K,r,sigma,T, option_type = "call") :
   else:
     term2 = r * K * np.exp(-r*T) * norm.cdf(D2)
     return term1 + term2
+  
+def implied_vol(price, S, K, r, T,
+                option_type="call",
+                initial_guess=0.2,
+                tol=1e-6,
+                max_iter=10000):
+
+    sigma = initial_guess
+    for i in range(max_iter):
+        if option_type == "call":
+            model_price = call_price(S, K, r, sigma, T)
+        else:
+            model_price = put_price(S, K, r, sigma, T)
+        error = model_price - price
+# convergence check
+        if abs(error) < tol:
+            return sigma
+        v = vega(S, K, r, sigma, T)
+        if v < 1e-8:
+            break
+        sigma = sigma - error / v
+# if not converged
+    return np.nan

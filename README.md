@@ -17,7 +17,8 @@ A modular options pricing and volatility modeling framework.
 
 ## Roadmap
 - [x] Black–Scholes pricing
-- [ ] Implied volatility solver
+- [x] Implied volatility solver
+- [x] NIFTY option data extracted
 - [ ] Binomial tree implementation
 - [ ] Volatility surface modeling
 - [ ] ML-based IV prediction
